@@ -1,6 +1,6 @@
 package app.models;
 
-import java.time.LocalDate;
+
 import java.time.LocalDateTime;
 
 public class League {
@@ -8,9 +8,9 @@ public class League {
     private String name;
     private String country;
     private String season;
-    private LocalDate createdAt;
+    private LocalDateTime createdAt;
 
-    public League(int id, String name, String country, String season, LocalDate createdAt) {
+    public League(int id, String name, String country, String season, LocalDateTime createdAt) {
         this.id = id;
         this.name = name;
         this.country = country;
@@ -29,7 +29,7 @@ public class League {
     public String getSeason() { return season; }
     public void setSeason(String season) { this.season = season; }
 
-    public LocalDateTime getCreatedAt() { return createdAt.atStartOfDay(); }
-    public void setCreatedAt(LocalDate createdAt) { this.createdAt = createdAt; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }
 
