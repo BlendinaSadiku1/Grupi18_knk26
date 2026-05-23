@@ -1,0 +1,48 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: linear-gradient(to bottom right, #173d2f, #315f46);
+    -fx-background-image: url("../images/footballstadium.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+}
+
+.auth-card {
+    -fx-background-color: white;
+    -fx-background-radius: 24;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.24), 28, 0, 0, 8);
+    -fx-padding: 24px;
+}
+
+.auth-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #173d2f;
+}
+
+.muted {
+    -fx-text-fill: #6d7d72;
+}
+
+.small-muted {
+    -fx-font-size: 11px;
+    -fx-text-fill: #7d8d82;
+}
+
+.text-field, .password-field {
+    -fx-pref-height: 42;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #d7e2dc;
+}
+
+.primary-button {
+    -fx-background-color: #1d5b42;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-pref-height: 42;
+}
+
+.hyperlink {
+    -fx-text-fill: #1d5b42;
+}
