@@ -1,85 +1,107 @@
 package app.repository;
 
-import app.mappers.Mapper;
-import java.sql.Connection;
-import  java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import app.exceptions.DatabaseException;
+import app.mappers.RowMapper;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 public abstract class BaseRepository<T> implements IRepository<T> {
-    abstract String getInsertQuery();
-    abstract String getUpdateQuery();
-    abstract  Mapper<T> getMapper();
-    abstract  String tableName();
-    abstract void setPstmCreate(PreparedStatement pstm, T obj) throws SQLException;
-    abstract void setPstmUpdate(PreparedStatement pstm, T obj) throws SQLException;
 
-    public T create(T obj){
-        String query= this.getInsertQuery();
-        try(
-            Connection connection=DatabaseConnection.getConnection();
-            PreparedStatement pstm= connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)
-        ){
-                this.setPstmCreate(pstm, obj);
-                pstm.executeUpdate();
+    protected abstract String tableName();
+    protected abstract RowMapper<T> mapper();
+    protected abstract String getInsertQuery();
+    protected abstract String getUpdateQuery();
+    protected abstract void fillCreateStatement(PreparedStatement statement, T entity) throws SQLException;
+    protected abstract void fillUpdateStatement(PreparedStatement statement, T entity) throws SQLException;
+    protected abstract void setGeneratedId(T entity, int id);
+    protected abstract int getEntityId(T entity);
 
-                ResultSet res= pstm.getGeneratedKeys();
-                if(res.next()){
-                    int id=res.getInt(1);
-                    return this.getById(id);
-                }
-            }catch(Exception e){
-                System.out.println(e.getMessage());
+    @Override
+    public List<T> findAll() {
+        String sql = "SELECT * FROM " + tableName() + " ORDER BY id DESC";
+        List<T> items = new ArrayList<>();
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                items.add(mapper().map(resultSet));
             }
-            return null;
+            return items;
+        } catch (SQLException e) {
+            throw new DatabaseException("Could not load records from " + tableName(), e);
         }
-        public T update(T obj) {
-        String query = this.getUpdateQuery();
-        try(
-                Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement pstm = connection.prepareStatement(query)
-        ){
-            this.setPstmUpdate(pstm,obj);
-            pstm.executeUpdate();
-        }catch (Exception e){
-            System.out.println(e.getMessage());
-        }
-        return obj;
-        }
-        public T getById(int id){
-        String query = "SELECT * FROM " + tableName() + " WHERE id= ?";
-        try(
-                Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement pstm = connection.prepareStatement(query)
-        ){
-            pstm.setInt(1,id);
-            ResultSet res= pstm.executeQuery();
-            if(res.next()) {
-                return getMapper().getFromResultSet(res);
-            }
-        }catch (Exception e){
-            System.out.println(e.getMessage());
-        }
-        return null;
-        }
-        public boolean delete(int objId){
-        String query ="DELETE FROM " + tableName() + " WHERE id = ?";
-        try(
-                Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement pstm = connection.prepareStatement(query)
-        ){
-            pstm.setInt(1,objId);
-            return pstm.executeUpdate()>0;
-        }catch (Exception e){
-            System.out.println(e.getMessage());
-        }
-        return false;
-        }
-        public boolean delete(T obj){
-        return false;
-        }
-
     }
 
+    @Override
+    public Optional<T> findById(int id) {
+        String sql = "SELECT * FROM " + tableName() + " WHERE id = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, id);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return Optional.of(mapper().map(resultSet));
+                }
+                return Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Could not find record by id in " + tableName(), e);
+        }
+    }
 
+    @Override
+    public T create(T entity) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(getInsertQuery(), Statement.RETURN_GENERATED_KEYS)) {
+            fillCreateStatement(statement, entity);
+            statement.executeUpdate();
+            try (ResultSet keys = statement.getGeneratedKeys()) {
+                if (keys.next()) {
+                    setGeneratedId(entity, keys.getInt(1));
+                }
+            }
+            return entity;
+        } catch (SQLException e) {
+            throw new DatabaseException("Could not create record in " + tableName(), e);
+        }
+    }
+
+    @Override
+    public boolean update(T entity) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(getUpdateQuery())) {
+            fillUpdateStatement(statement, entity);
+            return statement.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new DatabaseException("Could not update record in " + tableName(), e);
+        }
+    }
+
+    @Override
+    public boolean deleteById(int id) {
+        String sql = "DELETE FROM " + tableName() + " WHERE id = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, id);
+            return statement.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new DatabaseException("Could not delete record from " + tableName(), e);
+        }
+    }
+
+    @Override
+    public long count() {
+        String sql = "SELECT COUNT(*) FROM " + tableName();
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            resultSet.next();
+            return resultSet.getLong(1);
+        } catch (SQLException e) {
+            throw new DatabaseException("Could not count records from " + tableName(), e);
+        }
+    }
+}
