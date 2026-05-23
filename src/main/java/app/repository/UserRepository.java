@@ -62,5 +62,29 @@ public class UserRepository extends BaseRepository<User> {
             throw new DatabaseException("Could not find user by email", e);
         }
     }
-    
+    public Optional<User> findByEmail(String email) {
+        String sql = "SELECT * FROM users WHERE email = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, email);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) return Optional.of(mapper.map(resultSet));
+                return Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Could not find user by email", e);
+        }
+    }
+
+    public boolean updateRole(int userId, UserRole role) {
+        String sql = "UPDATE users SET role = ? WHERE id = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, role.name());
+            statement.setInt(2, userId);
+            return statement.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new DatabaseException("Could not update user role", e);
+        }
+    }
 }
