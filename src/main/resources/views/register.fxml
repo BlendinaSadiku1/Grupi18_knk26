@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controllers.RegisterController"
+            stylesheets="@../css/login.css">
+    <center>
+        <VBox alignment="CENTER" spacing="18" styleClass="auth-card" maxWidth="420" maxHeight="420">
+            <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+            <Label text="Create Account" styleClass="auth-title"/>
+            <TextField fx:id="fullNameField" promptText="Full name"/>
+            <TextField fx:id="emailField" promptText="Email"/>
+            <PasswordField fx:id="passwordField" promptText="Password"/>
+            <PasswordField fx:id="confirmPasswordField" promptText="Confirm Password"/>
+            <Button text="Register" onAction="#handleRegister" maxWidth="Infinity" styleClass="primary-button"/>
+            <Hyperlink text="Already have an account? Login" onAction="#openLogin"/>
+        </VBox>
+    </center>
+</BorderPane>

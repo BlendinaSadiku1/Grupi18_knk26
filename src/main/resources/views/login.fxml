@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controllers.LoginController"
+            stylesheets="@../css/login.css">
+    <center>
+        <VBox alignment="CENTER" spacing="18" styleClass="auth-card" maxWidth="420" maxHeight="420">
+            <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+            <Label text="Football Results System" styleClass="auth-title"/>
+            <Label text="Login to continue" styleClass="muted"/>
+            <TextField fx:id="emailField" promptText="Email"/>
+            <PasswordField fx:id="passwordField" promptText="Password"/>
+            <Button text="Login" onAction="#handleLogin" maxWidth="Infinity" styleClass="primary-button"/>
+            <Button text="Forgot Password?" onAction="#goToForgotPassword" styleClass="link-button"/>
+            <Hyperlink text="Create new account" onAction="#openRegister"/>
+            <Label text="Demo: admin@football.com / admin123" styleClass="small-muted"/>
+        </VBox>
+    </center>
+</BorderPane>
