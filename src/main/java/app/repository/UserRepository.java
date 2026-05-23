@@ -48,5 +48,19 @@ public class UserRepository extends BaseRepository<User> {
 
     @Override protected void setGeneratedId(User entity, int id) { entity.setId(id); }
     @Override protected int getEntityId(User entity) { return entity.getId(); }
+
+    public Optional<User> findByEmail(String email) {
+        String sql = "SELECT * FROM users WHERE email = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, email);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) return Optional.of(mapper.map(resultSet));
+                return Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Could not find user by email", e);
+        }
+    }
     
 }
