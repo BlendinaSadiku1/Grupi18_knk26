@@ -87,4 +87,21 @@ public class UserRepository extends BaseRepository<User> {
             throw new DatabaseException("Could not update user role", e);
         }
     }
+    public boolean updatePasswordByEmail(String email, String newPassword) {
+        String sql = "UPDATE users SET password_hash = ? WHERE email = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+
+            String hashedPassword = PasswordHasher.hash(newPassword);
+
+            ps.setString(1, hashedPassword);
+            ps.setString(2, email);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Password reset failed", e);
+        }
+    }
 }
