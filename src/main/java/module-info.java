@@ -5,6 +5,7 @@ module app {
     requires jbcrypt;
     requires org.xerial.sqlitejdbc;
     requires org.slf4j;
+    requires app;
 
     opens app to javafx.fxml;
    opens app.controllers to javafx.fxml;
