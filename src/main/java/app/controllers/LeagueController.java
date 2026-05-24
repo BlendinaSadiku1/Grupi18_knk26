@@ -39,6 +39,58 @@ public class LeagueController {
         loadData();
     }
     @FXML
+    protected void handleAdd() {
+        if (!ensureAdmin()) return;
+
+        try {
+            leagueService.create(readRequest());
+            loadData();
+            clearForm();
+        } catch (Exception e) {
+            AlertUtil.error("League error", e.getMessage());
+        }
+    }
+
+    @FXML
+    protected void handleUpdate() {
+        if (!ensureAdmin()) return;
+
+        LeagueResponseDto selected = table.getSelectionModel().getSelectedItem();
+
+        if (selected == null) {
+            AlertUtil.warning("Selection", "Select a league first.");
+            return;
+        }
+
+        try {
+            leagueService.update(selected.getId(), readRequest());
+            loadData();
+            clearForm();
+        } catch (Exception e) {
+            AlertUtil.error("League error", e.getMessage());
+        }
+    }
+
+    @FXML
+    protected void handleDelete() {
+        if (!ensureAdmin()) return;
+
+        LeagueResponseDto selected = table.getSelectionModel().getSelectedItem();
+
+        if (selected == null) {
+            AlertUtil.warning("Selection", "Select a league first.");
+            return;
+        }
+
+        try {
+            leagueService.delete(selected.getId());
+            loadData();
+            clearForm();
+        } catch (Exception e) {
+            AlertUtil.error("League error", e.getMessage());
+        }
+    }
+    @FXML
     protected void clearForm() {
         table.getSelectionModel().clearSelection();
 
