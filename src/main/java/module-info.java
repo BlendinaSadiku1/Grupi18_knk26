@@ -15,7 +15,7 @@ module app {
 
     exports app;
    exports app.controllers;
-  //exports app.controllers.admin;
+    exports app.controllers.admin;
     exports app.models;
     exports app.dto;
     exports app.mappers;
