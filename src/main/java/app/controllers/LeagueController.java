@@ -9,6 +9,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import app.dto.LeagueRequestDto;
 import javafx.scene.control.TextField;
+import app.utils.AlertUtil;
+import app.utils.SessionManager;
 
 public class LeagueController {
     @FXML
@@ -43,6 +45,14 @@ public class LeagueController {
         nameField.clear();
         countryField.clear();
         seasonField.clear();
+    }
+    protected boolean ensureAdmin() {
+        if (!SessionManager.isAdmin()) {
+            AlertUtil.warning("Access denied", "Only administrators can use CRUD pages.");
+            return false;
+        }
+
+        return true;
     }
 
     protected LeagueRequestDto readRequest() {
