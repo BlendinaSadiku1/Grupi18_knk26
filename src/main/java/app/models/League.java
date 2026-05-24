@@ -10,6 +10,7 @@ public class League {
     private String season;
     private LocalDateTime createdAt;
 
+    public League(){}
 
     public League(int id, String name, String country, String season, LocalDateTime createdAt) {
         this.id = id;
