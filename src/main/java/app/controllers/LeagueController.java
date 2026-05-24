@@ -7,6 +7,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import app.dto.LeagueRequestDto;
+import javafx.scene.control.TextField;
 
 public class LeagueController {
     @FXML
@@ -15,6 +17,9 @@ public class LeagueController {
     @FXML protected TableColumn<LeagueResponseDto, String> nameColumn;
     @FXML protected TableColumn<LeagueResponseDto, String> countryColumn;
     @FXML protected TableColumn<LeagueResponseDto, String> seasonColumn;
+    @FXML protected TextField nameField;
+    @FXML protected TextField countryField;
+    @FXML protected TextField seasonField;
 
     protected final LeagueService leagueService = new LeagueService();
 
@@ -25,8 +30,37 @@ public class LeagueController {
         countryColumn.setCellValueFactory(new PropertyValueFactory<>("country"));
         seasonColumn.setCellValueFactory(new PropertyValueFactory<>("season"));
 
+        table.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((obs, old, selected) -> fillForm(selected));
+
         loadData();
     }
+    @FXML
+    protected void clearForm() {
+        table.getSelectionModel().clearSelection();
+
+        nameField.clear();
+        countryField.clear();
+        seasonField.clear();
+    }
+
+    protected LeagueRequestDto readRequest() {
+        return new LeagueRequestDto(
+                nameField.getText(),
+                countryField.getText(),
+                seasonField.getText()
+        );
+    }
+
+    private void fillForm(LeagueResponseDto selected) {
+        if (selected == null) return;
+
+        nameField.setText(selected.getName());
+        countryField.setText(selected.getCountry());
+        seasonField.setText(selected.getSeason());
+    }
+
     protected void loadData() {
         table.setItems(FXCollections.observableArrayList(leagueService.getAll()));
     }
