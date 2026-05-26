@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controllers.MainController"
+            stylesheets="@../css/style.css">
+    <top>
+        <VBox>
+            <MenuBar styleClass="modern-menu">
+                <Menu fx:id="fileMenu" text="File">
+                    <MenuItem fx:id="dashboardMenuItem" text="Dashboard" onAction="#showDashboard"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem fx:id="logoutMenuItem" text="Logout" onAction="#logout"/>
+                </Menu>
+                <Menu fx:id="languageMenu" text="Language">
+                    <MenuItem fx:id="englishMenuItem" text="English" onAction="#setEnglish"/>
+                    <MenuItem fx:id="albanianMenuItem" text="Shqip" onAction="#setAlbanian"/>
+                </Menu>
+                <Menu fx:id="helpMenu" text="Help">
+                    <MenuItem fx:id="helpMenuItem" text="Help" onAction="#showHelp"/>
+                </Menu>
+            </MenuBar>
+            <ToolBar styleClass="top-toolbar">
+                <Label fx:id="appTitleLabel" text="⚽ Football Results System" styleClass="app-logo"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Label text="Right click for shortcut menu" styleClass="shortcut-tip"/>
+                <Label fx:id="userLabel" text="User" styleClass="user-pill"/>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" styleClass="sidebar">
+            <padding><Insets top="22" right="16" bottom="18" left="16"/></padding>
+            <Label text="Navigation" styleClass="sidebar-title"/>
+            <Label text="Ctrl+D • Ctrl+M • Ctrl+S" styleClass="sidebar-subtitle"/>
+            <Separator/>
+            <Button fx:id="dashboardButton" text="Dashboard" onAction="#showDashboard" maxWidth="Infinity" styleClass="nav-button"/>
+            <Button fx:id="leaguesButton" text="Leagues" onAction="#showLeagues" maxWidth="Infinity" styleClass="nav-button"/>
+            <Button fx:id="teamsButton" text="Teams" onAction="#showTeams" maxWidth="Infinity" styleClass="nav-button"/>
+            <Button fx:id="playersButton" text="Players" onAction="#showPlayers" maxWidth="Infinity" styleClass="nav-button"/>
+            <Button fx:id="matchesButton" text="Matches" onAction="#showMatches" maxWidth="Infinity" styleClass="nav-button"/>
+            <Button fx:id="standingsButton" text="Standings" onAction="#showStandings" maxWidth="Infinity" styleClass="nav-button"/>
+            <Separator/>
+            <Button fx:id="adminButton" text="Admin Panel" onAction="#showAdminPanel" maxWidth="Infinity" styleClass="nav-button, admin-nav-button"/>
+            <Button fx:id="helpButton" text="Help" onAction="#showHelp" maxWidth="Infinity" styleClass="nav-button"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Button fx:id="logoutButton" text="Logout" onAction="#logout" maxWidth="Infinity" styleClass="nav-button, logout-nav-button"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+            <padding><Insets top="8" right="14" bottom="8" left="14"/></padding>
+            <Label fx:id="statusLabel" text="Ready"/>
+        </HBox>
+    </bottom>
+</BorderPane>
