@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="14" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="app.controllers.admin.AdminDashboardController" stylesheets="@../../css/admin.css" styleClass="page">
+    <padding><Insets top="22" right="22" bottom="22" left="22"/></padding>
+    <Label text="Admin Panel" styleClass="page-title"/>
+    <Label fx:id="summaryLabel" styleClass="section-title"/>
+    <HBox spacing="8" styleClass="panel">
+        <Button text="Users" onAction="#showUsers"/>
+        <Button text="Leagues" onAction="#showLeagues"/>
+        <Button text="Teams" onAction="#showTeams"/>
+        <Button text="Players" onAction="#showPlayers"/>
+        <Button text="Matches" onAction="#showMatches"/>
+        <Button text="Settings" onAction="#showSettings"/>
+    </HBox>
+    <StackPane fx:id="adminContent" VBox.vgrow="ALWAYS" styleClass="content-area"/>
+</VBox>
