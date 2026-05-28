@@ -79,3 +79,29 @@ public class DashboardService {
                         LinkedHashMap::new
                 ));
     }
+
+    public Map<String, Number> getMatchStatusDistribution() {
+        Map<String, Long> grouped = matchRepository.findAll().stream()
+                .collect(Collectors.groupingBy(match -> match.getStatus().name(), LinkedHashMap::new, Collectors.counting()));
+
+        Map<String, Number> result = new LinkedHashMap<>();
+        for (MatchStatus status : MatchStatus.values()) {
+            long count = grouped.getOrDefault(status.name(), 0L);
+            if (count > 0 || status == MatchStatus.FINISHED || status == MatchStatus.SCHEDULED) {
+                result.put(status.name(), count);
+            }
+        }
+        return result;
+    }
+
+    public Map<String, Number> getMatchesPerMonth() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMM yyyy");
+        Map<YearMonth, Long> grouped = matchRepository.findAll().stream()
+                .filter(match -> match.getMatchDate() != null)
+                .collect(Collectors.groupingBy(match -> YearMonth.from(match.getMatchDate()), TreeMap::new, Collectors.counting()));
+
+        Map<String, Number> result = new LinkedHashMap<>();
+        grouped.forEach((month, total) -> result.put(month.format(formatter), total));
+        return result;
+    }
+}
