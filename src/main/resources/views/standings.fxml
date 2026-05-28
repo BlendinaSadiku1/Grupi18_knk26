@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="14" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="app.controllers.StandingController" stylesheets="@../css/style.css" styleClass="page">
+    <padding><Insets top="22" right="22" bottom="22" left="22"/></padding>
+    <Label fx:id="titleLabel" text="Standings" styleClass="page-title"/>
+    <HBox spacing="10" styleClass="panel">
+        <Label fx:id="leagueLabel" text="League"/>
+        <ComboBox fx:id="leagueCombo" prefWidth="240"/>
+        <Button fx:id="recalculateButton" text="Recalculate" onAction="#recalculate"/>
+    </HBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="teamColumn" text="Team" prefWidth="190"/>
+            <TableColumn fx:id="playedColumn" text="P" prefWidth="60"/>
+            <TableColumn fx:id="winsColumn" text="W" prefWidth="60"/>
+            <TableColumn fx:id="drawsColumn" text="D" prefWidth="60"/>
+            <TableColumn fx:id="lossesColumn" text="L" prefWidth="60"/>
+            <TableColumn fx:id="gfColumn" text="GF" prefWidth="70"/>
+            <TableColumn fx:id="gaColumn" text="GA" prefWidth="70"/>
+            <TableColumn fx:id="gdColumn" text="GD" prefWidth="70"/>
+            <TableColumn fx:id="pointsColumn" text="PTS" prefWidth="80"/>
+        </columns>
+    </TableView>
+</VBox>
