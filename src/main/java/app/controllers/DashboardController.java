@@ -161,4 +161,63 @@ public class DashboardController {
         averageGoalsLabel.setText(String.valueOf(stats.getAverageGoalsPerFinishedMatch()));
     }
 
+    private void loadCharts() {
+        setBarChartData(topTeamsChart, dashboardService.getTopTeamsByPoints(5), LanguageService.text("chart.points"));
+        setBarChartData(goalsChart, dashboardService.getGoalsForByTeam(8), LanguageService.text("chart.goals"));
+        setPieChartData(statusPieChart, dashboardService.getMatchStatusDistribution());
+        setLineChartData(matchesPerMonthChart, dashboardService.getMatchesPerMonth(), LanguageService.text("chart.matches"));
+    }
+
+    private void loadBiInsights() {
+        biInsightsBox.getChildren().clear();
+        List<String> insights = dashboardService.getBusinessInsights();
+        for (String insight : insights) {
+            Label label = new Label("• " + insight);
+            label.setWrapText(true);
+            label.getStyleClass().add("insight-label");
+            biInsightsBox.getChildren().add(label);
+        }
+    }
+
+    private void setBarChartData(BarChart<String, Number> chart, Map<String, Number> values, String seriesName) {
+        chart.getData().clear();
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        series.setName(seriesName);
+        values.forEach((label, value) -> series.getData().add(new XYChart.Data<>(label, value)));
+        chart.getData().add(series);
+        chart.setLegendVisible(false);
+    }
+
+    private void setLineChartData(LineChart<String, Number> chart, Map<String, Number> values, String seriesName) {
+        chart.getData().clear();
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        series.setName(seriesName);
+        values.forEach((label, value) -> series.getData().add(new XYChart.Data<>(label, value)));
+        chart.getData().add(series);
+        chart.setLegendVisible(false);
+    }
+
+    private void setPieChartData(PieChart chart, Map<String, Number> values) {
+        chart.getData().clear();
+        values.forEach((label, value) -> chart.getData().add(new PieChart.Data(label + " (" + value + ")", value.doubleValue())));
+    }
+
+    private void loadPredictionCombos() {
+        leagueCombo.setItems(FXCollections.observableArrayList(leagueService.getAll()));
+        leagueCombo.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> loadTeamsForLeague());
+        if (!leagueCombo.getItems().isEmpty()) leagueCombo.getSelectionModel().selectFirst();
+    }
+
+    private void loadTeamsForLeague() {
+        LeagueResponseDto league = leagueCombo.getValue();
+        if (league == null) return;
+        var teams = FXCollections.observableArrayList(teamService.getByLeagueId(league.getId()));
+        homeTeamCombo.setItems(teams);
+        awayTeamCombo.setItems(FXCollections.observableArrayList(teams));
+        if (!teams.isEmpty()) {
+            homeTeamCombo.getSelectionModel().selectFirst();
+            if (teams.size() > 1) awayTeamCombo.getSelectionModel().select(1);
+        }
+    }
+
 }
