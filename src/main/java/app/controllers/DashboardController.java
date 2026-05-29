@@ -220,4 +220,33 @@ public class DashboardController {
         }
     }
 
+    private void applyTranslations() {
+        titleLabel.setText(LanguageService.text("dashboard"));
+        subtitleLabel.setText(LanguageService.text("dashboard.subtitle"));
+        refreshButton.setText(LanguageService.text("refresh"));
+
+        leaguesTitleLabel.setText(LanguageService.text("leagues"));
+        teamsTitleLabel.setText(LanguageService.text("teams"));
+        playersTitleLabel.setText(LanguageService.text("players"));
+        matchesTitleLabel.setText(LanguageService.text("matches"));
+        finishedMatchesTitleLabel.setText(LanguageService.text("finished.matches"));
+        scheduledMatchesTitleLabel.setText(LanguageService.text("scheduled.matches"));
+        usersTitleLabel.setText(LanguageService.text("users"));
+        totalGoalsTitleLabel.setText(LanguageService.text("total.goals"));
+        averageGoalsTitleLabel.setText(LanguageService.text("average.goals"));
+
+        chartsTitleLabel.setText(LanguageService.text("dashboard.charts"));
+        topTeamsChart.setTitle(LanguageService.text("chart.top.points"));
+        goalsChart.setTitle(LanguageService.text("chart.goals.by.team"));
+        statusPieChart.setTitle(LanguageService.text("chart.match.status"));
+        matchesPerMonthChart.setTitle(LanguageService.text("chart.matches.per.month"));
+
+        biTitleLabel.setText(LanguageService.text("bi.insights"));
+        aiTitleLabel.setText(LanguageService.text("ai.prediction"));
+        predictButton.setText(LanguageService.text("predict"));
+        leagueCombo.setPromptText(LanguageService.text("leagues"));
+        homeTeamCombo.setPromptText(LanguageService.text("match.home.team"));
+        awayTeamCombo.setPromptText(LanguageService.text("match.away.team"));
+        predictionLabel.setText(LanguageService.text("prediction.default"));
+    }
 }
