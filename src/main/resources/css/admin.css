@@ -1,0 +1,9 @@
+@import "style.css";
+
+.page-title {
+    -fx-text-fill: #802828;
+}
+
+.section-title {
+    -fx-text-fill: #802828;
+}
