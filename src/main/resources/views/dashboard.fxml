@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controllers.DashboardController" stylesheets="@../css/dashboard.css">
+    <VBox spacing="22" styleClass="page">
+        <padding><Insets top="26" right="26" bottom="26" left="26"/></padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="hero-card">
+            <VBox spacing="4">
+                <Label fx:id="titleLabel" text="Dashboard" styleClass="page-title"/>
+                <Label fx:id="subtitleLabel" text="Statistics, BI insights and AI prediction" styleClass="page-subtitle"/>
+            </VBox>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button fx:id="refreshButton" text="Refresh" onAction="#refreshStats" accessibleText="Refresh dashboard statistics"/>
+        </HBox>
+
+        <GridPane hgap="16" vgap="16">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+            </columnConstraints>
+
+            <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label fx:id="leaguesTitleLabel" text="Leagues" styleClass="stat-title"/>
+                <Label fx:id="leaguesLabel" styleClass="stat-number"/>
+                <Label text="Active competitions" styleClass="stat-hint"/>
+            </VBox>
+            <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label fx:id="teamsTitleLabel" text="Teams" styleClass="stat-title"/>
+                <Label fx:id="teamsLabel" styleClass="stat-number"/>
+                <Label text="Registered clubs" styleClass="stat-hint"/>
+            </VBox>
+            <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label fx:id="playersTitleLabel" text="Players" styleClass="stat-title"/>
+                <Label fx:id="playersLabel" styleClass="stat-number"/>
+                <Label text="Squad database" styleClass="stat-hint"/>
+            </VBox>
+
+            <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label fx:id="matchesTitleLabel" text="Matches" styleClass="stat-title"/>
+                <Label fx:id="matchesLabel" styleClass="stat-number"/>
+                <Label text="All fixtures" styleClass="stat-hint"/>
+            </VBox>
+            <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label fx:id="finishedMatchesTitleLabel" text="Finished Matches" styleClass="stat-title"/>
+                <Label fx:id="finishedMatchesLabel" styleClass="stat-number"/>
+                <Label text="Used for standings" styleClass="stat-hint"/>
+            </VBox>
+            <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                <Label fx:id="scheduledMatchesTitleLabel" text="Scheduled Matches" styleClass="stat-title"/>
+                <Label fx:id="scheduledMatchesLabel" styleClass="stat-number"/>
+                <Label text="Upcoming fixtures" styleClass="stat-hint"/>
+            </VBox>
+
+            <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                <Label fx:id="usersTitleLabel" text="Users" styleClass="stat-title"/>
+                <Label fx:id="usersLabel" styleClass="stat-number"/>
+                <Label text="System accounts" styleClass="stat-hint"/>
+            </VBox>
+            <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Label fx:id="totalGoalsTitleLabel" text="Total Goals" styleClass="stat-title"/>
+                <Label fx:id="totalGoalsLabel" styleClass="stat-number"/>
+                <Label text="Finished matches only" styleClass="stat-hint"/>
+            </VBox>
+            <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                <Label fx:id="averageGoalsTitleLabel" text="Average Goals" styleClass="stat-title"/>
+                <Label fx:id="averageGoalsLabel" styleClass="stat-number"/>
+                <Label text="Goals per match" styleClass="stat-hint"/>
+            </VBox>
+        </GridPane>
+
+        <VBox spacing="16" styleClass="panel">
+            <Label fx:id="chartsTitleLabel" text="Statistics Graphs" styleClass="section-title"/>
+            <GridPane hgap="18" vgap="18">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+                <VBox styleClass="chart-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <BarChart fx:id="topTeamsChart" animated="false" prefHeight="300">
+                        <xAxis><CategoryAxis tickLabelRotation="-20"/></xAxis>
+                        <yAxis><NumberAxis forceZeroInRange="true"/></yAxis>
+                    </BarChart>
+                </VBox>
+                <VBox styleClass="chart-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <PieChart fx:id="statusPieChart" labelsVisible="true" prefHeight="300"/>
+                </VBox>
+                <VBox styleClass="chart-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <BarChart fx:id="goalsChart" animated="false" prefHeight="300">
+                        <xAxis><CategoryAxis tickLabelRotation="-20"/></xAxis>
+                        <yAxis><NumberAxis forceZeroInRange="true"/></yAxis>
+                    </BarChart>
+                </VBox>
+                <VBox styleClass="chart-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <LineChart fx:id="matchesPerMonthChart" animated="false" createSymbols="true" prefHeight="300">
+                        <xAxis><CategoryAxis/></xAxis>
+                        <yAxis><NumberAxis forceZeroInRange="true"/></yAxis>
+                    </LineChart>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <VBox spacing="12" styleClass="panel bi-panel">
+            <Label fx:id="biTitleLabel" text="BI Insights" styleClass="section-title"/>
+            <VBox fx:id="biInsightsBox" spacing="8"/>
+        </VBox>
+
+        <VBox spacing="14" styleClass="panel ai-panel">
+            <Label fx:id="aiTitleLabel" text="AI Match Prediction" styleClass="section-title"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="leagueCombo" promptText="League" prefWidth="220" accessibleText="Choose league"/>
+                <ComboBox fx:id="homeTeamCombo" promptText="Home team" prefWidth="220" accessibleText="Choose home team"/>
+                <ComboBox fx:id="awayTeamCombo" promptText="Away team" prefWidth="220" accessibleText="Choose away team"/>
+                <Button fx:id="predictButton" text="Predict" onAction="#calculatePrediction" accessibleText="Predict match winner"/>
+            </HBox>
+            <Label fx:id="predictionLabel" text="Choose teams and click Predict." wrapText="true" styleClass="prediction-box"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

@@ -79,3 +79,76 @@ public class DashboardService {
                         LinkedHashMap::new
                 ));
     }
+
+    public Map<String, Number> getMatchStatusDistribution() {
+        Map<String, Long> grouped = matchRepository.findAll().stream()
+                .collect(Collectors.groupingBy(match -> match.getStatus().name(), LinkedHashMap::new, Collectors.counting()));
+
+        Map<String, Number> result = new LinkedHashMap<>();
+        for (MatchStatus status : MatchStatus.values()) {
+            long count = grouped.getOrDefault(status.name(), 0L);
+            if (count > 0 || status == MatchStatus.FINISHED || status == MatchStatus.SCHEDULED) {
+                result.put(status.name(), count);
+            }
+        }
+        return result;
+    }
+
+    public Map<String, Number> getMatchesPerMonth() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMM yyyy");
+        Map<YearMonth, Long> grouped = matchRepository.findAll().stream()
+                .filter(match -> match.getMatchDate() != null)
+                .collect(Collectors.groupingBy(match -> YearMonth.from(match.getMatchDate()), TreeMap::new, Collectors.counting()));
+
+        Map<String, Number> result = new LinkedHashMap<>();
+        grouped.forEach((month, total) -> result.put(month.format(formatter), total));
+        return result;
+    }
+    public List<String> getBusinessInsights() {
+        List<Standing> standings = standingRepository.findAll();
+        List<Match> matches = matchRepository.findAll();
+        Map<Integer, Team> teamsById = teamRepository.findAll().stream()
+                .collect(Collectors.toMap(Team::getId, Function.identity(), (first, second) -> first));
+
+        List<String> insights = new ArrayList<>();
+        if (standings.isEmpty()) {
+            insights.add("No standings data yet. Recalculate standings after adding finished matches.");
+            return insights;
+        }
+
+        standings.stream().max(Comparator.comparingInt(Standing::getGoalsFor)).ifPresent(team ->
+                insights.add("Best attack: " + team.getTeamName() + " with " + team.getGoalsFor() + " goals scored."));
+
+        standings.stream().filter(team -> team.getPlayed() > 0).min(Comparator.comparingInt(Standing::getGoalsAgainst)).ifPresent(team ->
+                insights.add("Best defense: " + team.getTeamName() + " with only " + team.getGoalsAgainst() + " goals conceded."));
+
+        standings.stream().filter(team -> team.getPlayed() > 0)
+                .max(Comparator.comparingDouble(team -> (double) team.getPoints() / team.getPlayed()))
+                .ifPresent(team -> insights.add("Strongest form: " + team.getTeamName() + " averages " +
+                        roundOneDecimal((double) team.getPoints() / team.getPlayed()) + " points per match."));
+
+        matches.stream()
+                .filter(match -> match.getStatus() == MatchStatus.FINISHED)
+                .max(Comparator.comparingInt(match -> match.getHomeScore() + match.getAwayScore()))
+                .ifPresent(match -> {
+                    String homeTeam = teamName(teamsById, match.getHomeTeamId());
+                    String awayTeam = teamName(teamsById, match.getAwayTeamId());
+                    insights.add("Highest scoring match: " + homeTeam + " " + match.getHomeScore() + " - " +
+                            match.getAwayScore() + " " + awayTeam + ".");
+                });
+
+        StatisticsDto stats = getStatistics();
+        insights.add("BI summary: " + stats.getAverageGoalsPerFinishedMatch() +
+                " average goals per finished match, useful for comparing league entertainment value.");
+        return insights;
+    }
+
+    private String teamName(Map<Integer, Team> teamsById, int teamId) {
+        Team team = teamsById.get(teamId);
+        return team == null ? "Team " + teamId : team.getName();
+    }
+
+    private double roundOneDecimal(double value) {
+        return Math.round(value * 10.0) / 10.0;
+    }
+}
