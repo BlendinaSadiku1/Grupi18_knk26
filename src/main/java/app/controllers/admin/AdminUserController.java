@@ -25,4 +25,21 @@ public class AdminUsersController {
 
     private final AdminService adminService = new AdminService();
 
+    @FXML private void updateRole() {
+        UserResponseDto selected = table.getSelectionModel().getSelectedItem();
+        if (selected == null || roleCombo.getValue() == null) { AlertUtil.warning("Selection", "Select user and role."); return; }
+        try { adminService.updateUserRole(selected.getId(), roleCombo.getValue()); loadData(); }
+        catch (Exception e) { AlertUtil.error("Admin error", e.getMessage()); }
+    }
+
+    @FXML private void deleteUser() {
+        UserResponseDto selected = table.getSelectionModel().getSelectedItem();
+        if (selected == null) { AlertUtil.warning("Selection", "Select a user first."); return; }
+        try { adminService.deleteUser(selected.getId()); loadData(); }
+        catch (Exception e) { AlertUtil.error("Admin error", e.getMessage()); }
+    }
+
+    private void loadData() { table.setItems(FXCollections.observableArrayList(adminService.getUsers())); }
+}
+
 }
