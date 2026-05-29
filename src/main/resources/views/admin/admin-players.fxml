@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="14" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="app.controllers.admin.AdminPlayersController" stylesheets="@../../css/style.css" styleClass="page">
+    <padding><Insets top="22" right="22" bottom="22" left="22"/></padding>
+    <Label text="Players" styleClass="page-title"/>
+    <GridPane hgap="10" vgap="10" styleClass="panel">
+        <Label text="Team" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="teamCombo" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
+        <Label text="First name" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="firstNameField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <Label text="Last name" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="lastNameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Position" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="positionField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Label text="Shirt" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="shirtField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Nationality" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <TextField fx:id="nationalityField" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+        <Label text="Age" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="ageField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <HBox spacing="8" GridPane.columnIndex="3" GridPane.rowIndex="3">
+            <Button text="Add" onAction="#handleAdd"/>
+            <Button text="Update" onAction="#handleUpdate"/>
+            <Button text="Delete" onAction="#handleDelete"/>
+            <Button text="Clear" onAction="#clearForm"/>
+        </HBox>
+    </GridPane>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="teamColumn" text="Team" prefWidth="160"/>
+            <TableColumn fx:id="fullNameColumn" text="Name" prefWidth="180"/>
+            <TableColumn fx:id="positionColumn" text="Position" prefWidth="130"/>
+            <TableColumn fx:id="shirtColumn" text="Shirt" prefWidth="80"/>
+            <TableColumn fx:id="nationalityColumn" text="Nationality" prefWidth="130"/>
+            <TableColumn fx:id="ageColumn" text="Age" prefWidth="70"/>
+        </columns>
+    </TableView>
+</VBox>
