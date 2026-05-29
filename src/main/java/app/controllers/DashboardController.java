@@ -100,4 +100,65 @@ public class DashboardController {
     private final TeamService teamService = new TeamService();
     private final StandingService standingService = new StandingService();
     private final AIService aiService = new AIService();
+
+    @FXML
+    private void initialize() {
+        applyTranslations();
+        loadDashboard();
+        loadPredictionCombos();
+    }
+
+    @FXML
+    private void refreshStats() {
+        loadDashboard();
+    }
+
+    @FXML
+    private void calculatePrediction() {
+        try {
+            LeagueResponseDto league = leagueCombo.getValue();
+            TeamResponseDto home = homeTeamCombo.getValue();
+            TeamResponseDto away = awayTeamCombo.getValue();
+            if (league == null || home == null || away == null) {
+                AlertUtil.warning(LanguageService.text("prediction"), LanguageService.text("prediction.choose.teams"));
+                return;
+            }
+            if (home.getId() == away.getId()) {
+                AlertUtil.warning(LanguageService.text("prediction"), LanguageService.text("prediction.same.team"));
+                return;
+            }
+            standingService.recalculateByLeagueId(league.getId());
+            PredictionDto prediction = aiService.predict(league.getId(), home, away);
+            predictionLabel.setText(
+                    LanguageService.text("prediction.winner") + ": " + prediction.getPredictedWinner() + "\n" +
+                            home.getName() + ": " + prediction.getHomeWinChance() + "% | " +
+                            LanguageService.text("draw") + ": " + prediction.getDrawChance() + "% | " +
+                            away.getName() + ": " + prediction.getAwayWinChance() + "%\n" + prediction.getReason()
+            );
+            loadDashboard();
+        } catch (Exception e) {
+            AlertUtil.error(LanguageService.text("prediction.error"), e);
+        }
+    }
+
+    private void loadDashboard() {
+        dashboardService.recalculateAllStandings();
+        loadStats();
+        loadCharts();
+        loadBiInsights();
+    }
+
+    private void loadStats() {
+        StatisticsDto stats = dashboardService.getStatistics();
+        leaguesLabel.setText(String.valueOf(stats.getTotalLeagues()));
+        teamsLabel.setText(String.valueOf(stats.getTotalTeams()));
+        playersLabel.setText(String.valueOf(stats.getTotalPlayers()));
+        matchesLabel.setText(String.valueOf(stats.getTotalMatches()));
+        finishedMatchesLabel.setText(String.valueOf(stats.getFinishedMatches()));
+        scheduledMatchesLabel.setText(String.valueOf(stats.getScheduledMatches()));
+        usersLabel.setText(String.valueOf(stats.getTotalUsers()));
+        totalGoalsLabel.setText(String.valueOf(stats.getTotalGoals()));
+        averageGoalsLabel.setText(String.valueOf(stats.getAverageGoalsPerFinishedMatch()));
+    }
+
 }
