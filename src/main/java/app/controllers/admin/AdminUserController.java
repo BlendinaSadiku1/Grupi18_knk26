@@ -9,7 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-public class AdminUsersController {
+public class AdminUserController {
     @FXML
     private TableView<UserResponseDto> table;
     @FXML
@@ -24,6 +24,18 @@ public class AdminUsersController {
     private ComboBox<UserRole> roleCombo;
 
     private final AdminService adminService = new AdminService();
+
+    @FXML private void initialize() {
+        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        nameColumn.setCellValueFactory(new PropertyValueFactory<>("fullName"));
+        emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
+        roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
+        roleCombo.setItems(FXCollections.observableArrayList(UserRole.values()));
+        table.getSelectionModel().selectedItemProperty().addListener((obs, old, selected) -> {
+            if (selected != null) roleCombo.setValue(selected.getRole());
+        });
+        loadData();
+    }
 
     @FXML private void updateRole() {
         UserResponseDto selected = table.getSelectionModel().getSelectedItem();
@@ -40,6 +52,4 @@ public class AdminUsersController {
     }
 
     private void loadData() { table.setItems(FXCollections.observableArrayList(adminService.getUsers())); }
-}
-
 }
