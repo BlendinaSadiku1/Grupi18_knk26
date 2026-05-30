@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="app.controllers.admin.AdminSettingsController" stylesheets="@../../css/admin.css" styleClass="page">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Admin Settings" styleClass="page-title"/>
+
+    <TitledPane text="Display, language and accessibility" expanded="true" styleClass="panel">
+        <VBox spacing="14">
+            <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+
+            <Label text="Language selection" styleClass="section-title"/>
+            <HBox spacing="18">
+                <RadioButton fx:id="englishRadio" text="English" selected="true"/>
+                <RadioButton fx:id="albanianRadio" text="Shqip"/>
+            </HBox>
+
+            <Separator/>
+
+            <Label text="Accessibility options" styleClass="section-title"/>
+            <CheckBox fx:id="keyboardHintsCheck" text="Show keyboard shortcut hints in the status bar" selected="true"/>
+            <CheckBox fx:id="largeTextCheck" text="Use larger text for important labels"/>
+
+            <Separator/>
+
+            <Label text="Example text control" styleClass="section-title"/>
+            <TextField fx:id="displayNameField" promptText="Type display name example" maxWidth="360"/>
+
+            <Button text="Apply Settings" onAction="#applySettings"/>
+        </VBox>
+    </TitledPane>
+
+    <Label fx:id="settingsLabel" text="Choose settings and click Apply Settings." wrapText="true"/>
+</VBox>
