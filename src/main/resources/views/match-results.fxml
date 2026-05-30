@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="14" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="app.controllers.MatchResultsController" stylesheets="@../css/style.css" styleClass="page">
+    <padding><Insets top="22" right="22" bottom="22" left="22"/></padding>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label fx:id="titleLabel" text="Matches" styleClass="page-title"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button fx:id="refreshButton" text="Refresh" onAction="#refresh"/>
+    </HBox>
+    <Label fx:id="infoLabel" text="Read-only match results for users." styleClass="section-title" wrapText="true"/>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="leagueColumn" text="League" prefWidth="150"/>
+            <TableColumn fx:id="homeColumn" text="Home" prefWidth="140"/>
+            <TableColumn fx:id="awayColumn" text="Away" prefWidth="140"/>
+            <TableColumn fx:id="scoreColumn" text="Score" prefWidth="90"/>
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="110"/>
+            <TableColumn fx:id="dateColumn" text="Date" prefWidth="170"/>
+            <TableColumn fx:id="stadiumColumn" text="Stadium" prefWidth="160"/>
+        </columns>
+    </TableView>
+</VBox>
